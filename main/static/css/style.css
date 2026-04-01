@@ -1,0 +1,145 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0093E9;
+    background-image: linear-gradient(160deg, #0093E9 0%, #80D0C7 100%);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 35px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.search-bar {
+    display: flex;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 15px;
+    padding: 10px 18px;
+    margin-bottom: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.search-bar button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.search-bar button:hover {
+    transform: scale(1.1);
+}
+
+.city-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.date {
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin: 5px 0 20px;
+}
+
+.weather-icon {
+    width: 150px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.temp {
+    font-size: 5.5rem;
+    margin: 0;
+    font-weight: 200;
+    line-height: 1;
+}
+
+.description {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-top: 15px;
+}
+
+.accent-line {
+    height: 4px;
+    width: 40px;
+    background: white;
+    margin: 20px auto 0;
+    border-radius: 10px;
+    opacity: 0.4;
+}
+
+.error-box {
+    padding: 20px;
+    background: rgba(255, 0, 0, 0.2);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 20px;
+}
+
+.error-box i {
+    font-size: 2rem;
+    color: #ffcccc;
+    margin-bottom: 10px;
+}
+
+.error-box p {
+    font-size: 1rem;
+    margin: 0;
+    color: white;
+}

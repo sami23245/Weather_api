@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Modern Weather</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="glass-card">
+            
+            <form method="POST" class="search-bar">
+                {% csrf_token %}
+                <input type="text" name="city" placeholder="Search city..." required>
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+
+            <div class="weather-content">
+                {% if error %}
+                    <div class="error-container">
+                        <i class="fas fa-cloud-showers-heavy"></i>
+                        <p>{{ message }}</p>
+                        <small style="opacity: 0.7;">Check your spelling and try again.</small>
+                    </div>
+                {% else %}
+                    <h1 class="city-name">{{ city|upper }}</h1>
+                    <p class="date">{{ day }}</p>
+
+                    <img src="http://openweathermap.org/img/wn/{{ icon }}@4x.png" alt="weather-icon" class="weather-icon">
+                    
+                    <h2 class="temp">{{ temp }}°C</h2>
+                    
+                    <p class="description">{{ description }}</p>
+                    <div class="accent-line"></div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
